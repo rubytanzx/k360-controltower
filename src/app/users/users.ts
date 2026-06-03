@@ -7,6 +7,7 @@ import { REGION_GROUPS, VPU_GROUPS } from '../shared/hier-filter/hier-filter-cat
 import { DateRangeFilter } from '../shared/date-range-filter/date-range-filter';
 import { toSlug } from '../shared/slug';
 
+type VpuSortKey = 'code' | 'name' | 'uniqueUsers' | 'adoptionPct' | 'growthPct';
 type SegmentId = 'focused' | 'power' | 'onetime' | 'low';
 type Period = '30d' | '60d' | '90d';
 type KptDomain = 'knowledge' | 'people' | 'tasks';
@@ -140,6 +141,30 @@ export class Users {
     { code: 'MNCPX', name: 'MENA — Country Practice Unit',                uniqueUsers:  68, adoptionPct: 17, growthPct: 22 },
     { code: 'AECE3', name: 'Eastern & Southern Africa — Country Unit 3',  uniqueUsers:  62, adoptionPct: 16, growthPct: 18 },
   ];
+
+  // Sortable VPU table — mirrors the Collections registry sort UX.
+  readonly vpuSortKey = signal<VpuSortKey>('uniqueUsers');
+  readonly vpuSortDir = signal<'asc' | 'desc'>('desc');
+
+  readonly sortedVpuRows = computed(() => {
+    const key = this.vpuSortKey();
+    const mul = this.vpuSortDir() === 'asc' ? 1 : -1;
+    return [...this.vpuAdoptionRows].sort((a, b) => {
+      const va = a[key];
+      const vb = b[key];
+      if (typeof va === 'string' && typeof vb === 'string') return va.localeCompare(vb) * mul;
+      return ((va as number) - (vb as number)) * mul;
+    });
+  });
+
+  toggleVpuSort(key: VpuSortKey) {
+    if (this.vpuSortKey() === key) {
+      this.vpuSortDir.update(d => d === 'asc' ? 'desc' : 'asc');
+    } else {
+      this.vpuSortKey.set(key);
+      this.vpuSortDir.set(key === 'code' || key === 'name' ? 'asc' : 'desc');
+    }
+  }
 
   // ---- VPU-driven scatter + segmentation ----
   // Recomputed when the period (30d/60d/90d) changes so dots move with the
