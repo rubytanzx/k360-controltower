@@ -8,31 +8,27 @@
   <span class="section-rule"></span>
 </header>
 
-<section class="users-vpu-row">
-  <article class="kpi-card vpu-rank-card">
-    <h3 class="kpi-card-title">Top Engaged VPUs</h3>
-    <ol class="vpu-rank-list">
-      @for (v of topEngagedVpus; track v.code; let i = $index) {
-        <li class="vpu-rank-row">
-          <span class="vpu-rank-num">{{ i + 1 }}</span>
-          <span class="vpu-rank-code">{{ v.code }}</span>
-          <span class="vpu-rank-name">{{ v.name }}</span>
-          <span class="vpu-rank-metric">{{ v.users }} <span class="vpu-rank-metric-unit">users</span></span>
-        </li>
+<section class="vpu-table-card">
+  <table class="vpu-table">
+    <thead>
+      <tr>
+        <th>VPU Code</th>
+        <th>VPU Name</th>
+        <th class="num-col">No. of Unique Users</th>
+        <th class="num-col">Adoption Rate within VPU</th>
+        <th class="num-col">MoM Growth</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (v of vpuAdoptionRows; track v.code) {
+        <tr>
+          <td class="vpu-code-cell">{{ v.code }}</td>
+          <td>{{ v.name }}</td>
+          <td class="num-col">{{ v.uniqueUsers }}</td>
+          <td class="num-col">{{ v.adoptionPct }}%</td>
+          <td class="num-col vpu-growth-cell">+{{ v.growthPct }}%</td>
+        </tr>
       }
-    </ol>
-  </article>
-  <article class="kpi-card vpu-rank-card">
-    <h3 class="kpi-card-title">Highest Growth VPUs</h3>
-    <ol class="vpu-rank-list">
-      @for (v of highestGrowthVpus; track v.code; let i = $index) {
-        <li class="vpu-rank-row">
-          <span class="vpu-rank-num">{{ i + 1 }}</span>
-          <span class="vpu-rank-code">{{ v.code }}</span>
-          <span class="vpu-rank-name">{{ v.name }}</span>
-          <span class="vpu-rank-metric vpu-rank-metric--growth">+{{ v.growthPct }}%</span>
-        </li>
-      }
-    </ol>
-  </article>
+    </tbody>
+  </table>
 </section>

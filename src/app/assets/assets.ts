@@ -201,6 +201,30 @@ export class Assets {
     },
   ];
 
+  // ----- Agents & Tasks — usage of agents by prompts -----
+  readonly agentPromptUsage: { name: string; prompts: number }[] = [
+    { name: 'TOR Genie',           prompts: 248 },
+    { name: 'Synthesis',           prompts: 197 },
+    { name: 'Sherlock',            prompts: 142 },
+    { name: 'Lessons Explorer',    prompts:  52 },
+  ];
+
+  // ----- Agents & Tasks — actions (document downloads) -----
+  readonly actionDownloads: { label: string; count: number }[] = [
+    { label: 'TORs',       count: 52 },
+    { label: 'Summary',    count: 38 },
+    { label: 'Projects',   count: 18 },
+    { label: 'Lessons',    count: 12 },
+  ];
+
+  /** Largest value in each ranked list — used to scale the slim bar widths. */
+  readonly maxAgentPrompts = computed(() =>
+    Math.max(...this.agentPromptUsage.map((a) => a.prompts), 1),
+  );
+  readonly maxActionDownloads = computed(() =>
+    Math.max(...this.actionDownloads.map((d) => d.count), 1),
+  );
+
   // ----- Assets Overview KPIs — K360 Master Data Extract -----
   // 128 collections, 16,201 total resources per Collections sheet.
   readonly overviewKpis: OverviewKpi[] = [
@@ -228,6 +252,7 @@ export class Assets {
 
   // ----- Collection Registry (Assets Overview) -----
   readonly registryRows: RegistryRow[] = [
+    { name: 'Data360',                                status: 'Curated',        verticals: ['Prosperity', 'Planet', 'People'], sectors: ['Cross-Cutting', 'Statistics'], lastUpdated: '2026-05-20', lastUpdatedDisplay: 'May 20, 2026', utilization: 92, queries: 7400 },
     { name: 'Climate Adaptation Financing Framework', status: 'Curated',        verticals: ['Planet'],         sectors: ['Climate', 'Finance'],            lastUpdated: '2026-05-12', lastUpdatedDisplay: 'May 12, 2026', utilization: 67, queries: 5900 },
     { name: 'Water Resilience Toolkit',               status: 'Curated',        verticals: ['Planet'],         sectors: ['Water', 'Climate'],              lastUpdated: '2026-05-12', lastUpdatedDisplay: 'May 12, 2026', utilization: 79, queries: 5900 },
     { name: 'Urban Flooding & Drainage Reports',      status: 'Pending Review', verticals: ['Infrastructure'], sectors: ['Urban', 'Water', 'Infrastructure'], lastUpdated: '2026-05-10', lastUpdatedDisplay: 'May 10, 2026', utilization: 74, queries: 4800 },

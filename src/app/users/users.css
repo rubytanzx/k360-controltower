@@ -118,6 +118,74 @@
   gap: 16px;
 }
 
+/* Merged VPU table (Top VPUs by adoption + growth) */
+.vpu-table-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-neutral-solid-10);
+  border-radius: 14px;
+  padding: 8px 4px;
+  overflow: hidden;
+}
+
+.vpu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+/* Column widths: VPU Code, VPU Name (flex), then 3 numeric columns
+   with extra width to leave visible whitespace between headers. */
+.vpu-table th:nth-child(1), .vpu-table td:nth-child(1) { width: 88px; }
+.vpu-table th:nth-child(2), .vpu-table td:nth-child(2) { width: auto; }
+.vpu-table th:nth-child(3), .vpu-table td:nth-child(3) { width: 170px; }
+.vpu-table th:nth-child(4), .vpu-table td:nth-child(4) { width: 220px; }
+.vpu-table th:nth-child(5), .vpu-table td:nth-child(5) { width: 140px; }
+
+.vpu-table thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  color: var(--color-neutral-solid-60);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-neutral-solid-10);
+  background: transparent;
+  white-space: nowrap;
+}
+.vpu-table thead th.num-col {
+  text-align: right;
+}
+
+.vpu-table tbody td {
+  padding: 12px 16px;
+  color: var(--color-neutral-solid-90);
+  border-bottom: 1px solid var(--color-neutral-solid-10);
+  vertical-align: middle;
+}
+
+.vpu-table tbody tr:last-child td { border-bottom: none; }
+.vpu-table tbody tr:hover { background: var(--color-neutral-solid-05); }
+
+.vpu-table .num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vpu-code-cell {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--color-neutral-solid-90);
+  white-space: nowrap;
+}
+
+.vpu-growth-cell {
+  color: #16A34A;
+  font-weight: 600;
+}
+
 /* Ranked list inside the Top Engaged / Highest Growth cards */
 .vpu-rank-card { gap: 14px; }
 
