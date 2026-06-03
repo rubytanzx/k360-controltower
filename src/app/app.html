@@ -15,12 +15,20 @@
             (click)="goToSection(sid)"
             [attr.aria-label]="item.label"
           >
-            <tabler-icon [icon]="item.icon" [size]="22" />
+            @if (item.svg) {
+              <img class="nav-icon" [src]="item.svg" alt="" />
+            } @else {
+              <tabler-icon [icon]="item.icon!" [size]="22" />
+            }
             <span class="nav-label">{{ item.label }}</span>
           </button>
         } @else {
           <a class="nav-item" [attr.aria-label]="item.label">
-            <tabler-icon [icon]="item.icon" [size]="22" />
+            @if (item.svg) {
+              <img class="nav-icon" [src]="item.svg" alt="" />
+            } @else {
+              <tabler-icon [icon]="item.icon!" [size]="22" />
+            }
             <span class="nav-label">{{ item.label }}</span>
           </a>
         }
@@ -56,31 +64,33 @@
   </aside>
 
   <main class="content">
-    <header class="topbar" [class.is-scrolled]="scrolled()">
-      <p class="topbar-greeting">
-        <strong>Welcome back,</strong>
-        <span class="topbar-greeting-name">Nick</span>
-      </p>
+    @if (isLandingPage()) {
+      <header class="topbar" [class.is-scrolled]="scrolled()">
+        <p class="topbar-greeting">
+          <strong>Welcome back,</strong>
+          <span class="topbar-greeting-name">Nick</span>
+        </p>
 
-      <div class="topbar-actions">
-        <app-date-range-filter />
+        <div class="topbar-actions">
+          <app-date-range-filter />
 
-        <div class="workspace-toggle" role="group" aria-label="Workspace">
-          <button
-            type="button"
-            class="workspace-btn"
-            [class.is-active]="workspace() === 'wb'"
-            (click)="workspace.set('wb')"
-          >World Bank Group</button>
-          <button
-            type="button"
-            class="workspace-btn"
-            [class.is-active]="workspace() === 'ops'"
-            (click)="workspace.set('ops')"
-          >Operational Staff</button>
+          <div class="workspace-toggle" role="group" aria-label="Workspace">
+            <button
+              type="button"
+              class="workspace-btn"
+              [class.is-active]="workspace() === 'wb'"
+              (click)="workspace.set('wb')"
+            >World Bank Group</button>
+            <button
+              type="button"
+              class="workspace-btn"
+              [class.is-active]="workspace() === 'ops'"
+              (click)="workspace.set('ops')"
+            >Operational Staff</button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    }
 
     <router-outlet />
   </main>
