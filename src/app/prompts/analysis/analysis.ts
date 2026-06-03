@@ -2,8 +2,6 @@ import { Component, ElementRef, computed, effect, inject, signal, viewChild } fr
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { TablerIconComponent } from '@tabler/icons-angular';
-import { DateRangeFilter } from '../../shared/date-range-filter/date-range-filter';
-import { HierFilter } from '../../shared/hier-filter/hier-filter';
 import {
   REGION_GROUPS, regionCountrySelectionFromParams,
 } from '../../shared/hier-filter/hier-filter-catalog';
@@ -123,7 +121,7 @@ interface CategoryData {
 
 @Component({
   selector: 'app-prompts-analysis',
-  imports: [TablerIconComponent, RouterLink, DateRangeFilter, HierFilter],
+  imports: [TablerIconComponent, RouterLink],
   templateUrl: './analysis.html',
   styleUrl: './analysis.css',
 })
@@ -256,7 +254,7 @@ export class Analysis {
       // for this energy-sector slice we expect a similar rate.
       conversionTitle: 'Profile Click-through Rate',
       conversionPct: 28, conversionDeltaPct: -4, conversionCompare: '84 expert clicks across 64 searches',
-      repeatTitle: 'Repeat Search Rate',
+      repeatTitle: 'Repeat Query Rate',
       repeatPct: 45, repeatDeltaPct: 6,
       subcatCountLabel: 'No. of Searches',
       subcatRepeatLabel: 'Repeat Rate',

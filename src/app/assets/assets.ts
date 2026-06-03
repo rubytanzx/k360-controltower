@@ -193,11 +193,11 @@ export class Assets {
     },
     {
       title: 'Agents Success Rate',
-      metrics: [{ value: '85%', delta: '+4pp' }],
+      metrics: [{ value: '85%' }],
     },
     {
       title: 'Agents Utilisation Rate',
-      metrics: [{ value: '92%', delta: '+3pp' }],
+      metrics: [{ value: '92%' }],
     },
   ];
 
