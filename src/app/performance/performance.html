@@ -47,10 +47,12 @@
     @for (row of activeTreemap(); track $index) {
       <div class="perf-treemap-row" [style.flex]="rowFlex(row)">
         @for (t of row; track t.id) {
-          <div
+          <a
             class="perf-treemap-cell"
             [style.flex]="t.pct"
             [style.background]="t.color"
+            [routerLink]="['/prompts/analysis']"
+            [queryParams]="{ kpt: activeTab(), topic: t.topicId }"
           >
             <div class="perf-cell-head">
               <div class="perf-cell-name">{{ t.name }}</div>
@@ -65,7 +67,7 @@
               <span class="perf-cell-pct">{{ t.pct }}%</span>
               <span class="perf-cell-count">{{ t.count }} prompts</span>
             </div>
-          </div>
+          </a>
         }
       </div>
     }

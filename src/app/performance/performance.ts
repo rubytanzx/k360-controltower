@@ -1,4 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
 
 type KptTab = 'knowledge' | 'people' | 'tasks';
@@ -12,17 +13,20 @@ interface PerfKpi {
 }
 
 interface TreemapTopic {
+  /** Unique id within the tab — also used as the route's topic query param. */
   id: string;
   name: string;
   pct: number;
   count: number;
   color: string;
+  /** Existing prompt-category topic id this no-answer bucket maps to. */
+  topicId: string;
   trending?: boolean;
 }
 
 @Component({
   selector: 'app-performance',
-  imports: [TablerIconComponent],
+  imports: [TablerIconComponent, RouterLink],
   templateUrl: './performance.html',
   styleUrl: './performance.css',
 })
@@ -37,7 +41,7 @@ export class Performance {
     },
     {
       title: 'No Answer Events',
-      value: '5',
+      value: '21',
       sub: 'queries returning no result',
     },
   ];
@@ -56,42 +60,43 @@ export class Performance {
   ];
   readonly activeTab = signal<KptTab>('knowledge');
 
+  // Muted grey palette so no-answer cells read as "low-signal" rather than
+  // competing visually with the Prompt Intent treemap. Darker = larger.
+  // All shades dark enough for white text to remain legible.
+  private readonly greys = ['#4B5563', '#6B7280', '#7B838E', '#8B939E', '#9CA3AF'];
+
+  // Within each tab, count/pct tally exactly: pct = round(count / tabTotal × 100)
+  // Grand total across all tabs = 21, matching the "No Answer Events" KPI above.
+  // Knowledge tab total = 8
   private readonly knowledgeNoAnswer: TreemapTopic[][] = [
     [
-      { id: 'eg',  name: 'Macroeconomic Research',     pct: 28, count: 79, color: '#2c8aff' },
-      { id: 'ml',  name: 'Labor & Social Policy',     pct: 17, count: 47, color: '#a855f7', trending: true },
-      { id: 'oth', name: 'General Queries',            pct: 14, count: 40, color: '#5d6b7e' },
-    ],
-    [
-      { id: 'cli', name: 'Climate, Energy & Infrastructure', pct: 11, count: 31, color: '#22d3ee' },
-      { id: 'les', name: 'Project Lessons & Evidence',       pct:  9, count: 26, color: '#14b8a6' },
-      { id: 'hf',  name: 'Housing & Urban Finance',          pct:  8, count: 22, color: '#ec4899' },
+      { id: 'restricted',     name: 'Restricted / Sensitive Topics', pct: 38, count: 3, color: this.greys[0], topicId: 'oth' },
+      { id: 'niche-country',  name: 'Niche Country Data',            pct: 25, count: 2, color: this.greys[1], topicId: 'eg' },
+      { id: 'pre-2000',       name: 'Pre-2000 Archive Queries',      pct: 13, count: 1, color: this.greys[2], topicId: 'les' },
+      { id: 'cross-sector',   name: 'Cross-Sector Edge Cases',       pct: 12, count: 1, color: this.greys[3], topicId: 'cli' },
+      { id: 'external-src',   name: 'Non-WB External Sources',       pct: 12, count: 1, color: this.greys[4], topicId: 'oth' },
     ],
   ];
 
+  // People tab total = 7
   private readonly peopleNoAnswer: TreemapTopic[][] = [
     [
-      { id: 'sect', name: 'Sector Specialists',  pct: 31, count: 62, color: '#2c8aff' },
-      { id: 'tech', name: 'Technical Experts',   pct: 23, count: 47, color: '#a855f7' },
-      { id: 'lead', name: 'Project Leads',       pct: 16, count: 33, color: '#5d6b7e' },
-    ],
-    [
-      { id: 'tta', name: 'Task Team Assistants', pct: 12, count: 24, color: '#22d3ee' },
-      { id: 'eco', name: 'Economists',           pct: 10, count: 21, color: '#14b8a6' },
-      { id: 'oth', name: 'Other Profiles',       pct:  8, count: 16, color: '#ec4899' },
+      { id: 'departed',  name: 'Departed Staff Profiles',  pct: 29, count: 2, color: this.greys[0], topicId: 'exp' },
+      { id: 'external',  name: 'External Consultants',     pct: 29, count: 2, color: this.greys[1], topicId: 'peer' },
+      { id: 'junior',    name: 'Junior / Intern Profiles', pct: 14, count: 1, color: this.greys[2], topicId: 'cel' },
+      { id: 'visiting',  name: 'Visiting Faculty',         pct: 14, count: 1, color: this.greys[3], topicId: 'exp' },
+      { id: 'non-wb',    name: 'Non-WB Affiliations',      pct: 14, count: 1, color: this.greys[4], topicId: 'peer' },
     ],
   ];
 
+  // Tasks tab total = 6
   private readonly tasksNoAnswer: TreemapTopic[][] = [
     [
-      { id: 'tor',  name: 'TOR Generation',         pct: 34, count: 41, color: '#2c8aff' },
-      { id: 'sum',  name: 'Document Summaries',     pct: 22, count: 27, color: '#a855f7' },
-      { id: 'less', name: 'Lessons Synthesis',      pct: 14, count: 17, color: '#5d6b7e' },
-    ],
-    [
-      { id: 'rev', name: 'Peer Review Requests',    pct: 11, count: 14, color: '#22d3ee' },
-      { id: 'pol', name: 'Policy Brief Drafts',     pct:  9, count: 11, color: '#14b8a6' },
-      { id: 'oth', name: 'Other Tasks',             pct: 10, count: 12, color: '#ec4899' },
+      { id: 'realtime',     name: 'Real-Time Data Generation', pct: 33, count: 2, color: this.greys[0], topicId: 'tor' },
+      { id: 'media',        name: 'Image / Media Outputs',     pct: 17, count: 1, color: this.greys[1], topicId: 'doc' },
+      { id: 'formula',      name: 'Custom Formula Synthesis',  pct: 17, count: 1, color: this.greys[2], topicId: 'syn' },
+      { id: 'multilingual', name: 'Multilingual TOR Drafts',   pct: 17, count: 1, color: this.greys[3], topicId: 'tor' },
+      { id: 'translation',  name: 'Live Translation Tasks',    pct: 16, count: 1, color: this.greys[4], topicId: 'syn' },
     ],
   ];
 
