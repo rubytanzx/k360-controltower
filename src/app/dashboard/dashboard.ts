@@ -165,6 +165,13 @@ export class Dashboard {
       ],
       sub: 'submitted to K360',
     },
+    {
+      title: 'Downloads',
+      metrics: [
+        { value: '120', delta: '+18%' },
+      ],
+      sub: 'documents downloaded',
+    },
   ];
 
   // ---- K360 by Region / Country ----

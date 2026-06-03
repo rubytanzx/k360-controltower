@@ -213,6 +213,13 @@
   display: inline-flex;
 }
 
+.nav-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
 .nav-item:hover {
   color: var(--color-primary-80);
   background: var(--color-neutral-solid-05);

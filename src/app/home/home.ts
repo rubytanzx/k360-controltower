@@ -4,13 +4,12 @@ import { Dashboard } from '../dashboard/dashboard';
 import { Assets } from '../assets/assets';
 import { Prompts } from '../prompts/prompts';
 import { Users } from '../users/users';
-import { Feedback } from '../feedback/feedback';
 import { Performance } from '../performance/performance';
 import { ScrollNavService } from '../shared/scroll-nav.service';
 
 @Component({
   selector: 'app-home',
-  imports: [Dashboard, Assets, Prompts, Users, Feedback, Performance],
+  imports: [Dashboard, Assets, Prompts, Users, Performance],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

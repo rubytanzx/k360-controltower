@@ -93,172 +93,6 @@
     </article>
   </section>
 
-  <!-- Row 2: Linked Collections + Agent Usage -->
-  <section class="analysis-pair-row">
-    <article class="card">
-      <h3 class="card-title">Linked Collections</h3>
-      <table class="contrib-table">
-        <thead>
-          <tr>
-            <th>
-              <span class="th-cell">
-                Collection
-                <tabler-icon class="th-sort" icon="arrow-down" [size]="12" />
-              </span>
-            </th>
-            <th class="num-col">
-              <span class="th-cell">
-                Contribution Rate
-                <tabler-icon class="th-sort" icon="arrow-down" [size]="12" />
-              </span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (col of c.collections; track col.name) {
-            <tr>
-              <td>
-                <a class="link-cell"
-                   [routerLink]="['/assets/collection', slugFor(col.name)]"
-                   [queryParams]="outboundRegionParams()">{{ col.name }}</a>
-              </td>
-              <td class="num-col">
-                <a class="link-cell"
-                   [routerLink]="['/assets/collection', slugFor(col.name)]"
-                   [queryParams]="outboundRegionParams()">{{ col.contributionPct }}%</a>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </article>
-
-    <article class="card">
-      <h3 class="card-title">Agent Usage</h3>
-      <table class="contrib-table">
-        <thead>
-          <tr>
-            <th>
-              <span class="th-cell">
-                Agent Name
-                <tabler-icon class="th-sort" icon="arrow-down" [size]="12" />
-              </span>
-            </th>
-            <th class="num-col">
-              <span class="th-cell">
-                Usage Share
-                <tabler-icon class="th-sort" icon="arrow-down" [size]="12" />
-              </span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (a of c.agents; track a.name) {
-            <tr>
-              <td>
-                <a class="link-cell"
-                   [routerLink]="['/assets/agent', slugFor(a.name)]"
-                   [queryParams]="outboundRegionParams()">{{ a.name }}</a>
-              </td>
-              <td class="num-col">
-                <a class="link-cell"
-                   [routerLink]="['/assets/agent', slugFor(a.name)]"
-                   [queryParams]="outboundRegionParams()">{{ a.usagePct }}%</a>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </article>
-  </section>
-
-  <!-- Row 3: Top Negative Feedback Drivers + Global Demand -->
-  <section class="analysis-pair-row">
-    <article class="card">
-      <h3 class="card-title">Top Negative Feedback Drivers</h3>
-      <ul class="driver-list">
-        @for (d of c.negativeDrivers; track d.title) {
-          <li class="driver-item">
-            <div class="driver-head">
-              <span class="driver-title">{{ d.title }}</span>
-              <span class="driver-share">{{ d.sharePct }}%</span>
-            </div>
-            <div class="driver-bar">
-              <span class="driver-bar-fill" [style.width.%]="d.sharePct"></span>
-            </div>
-            <span class="driver-sub">{{ d.reports }} reports · {{ d.sharePct }}% of all negatives</span>
-          </li>
-        }
-      </ul>
-    </article>
-
-    <article class="card global-demand-card">
-      <header class="card-head">
-        <h3 class="card-title">Global Demand</h3>
-        <div class="map-mode-toggle" role="group" aria-label="Map mode">
-          <button
-            type="button"
-            class="map-mode-btn"
-            [class.is-active]="mapMode() === 'region'"
-            (click)="setMapMode('region')"
-          >
-            <tabler-icon icon="affiliate" [size]="13" />
-            By Region
-          </button>
-          <button
-            type="button"
-            class="map-mode-btn"
-            [class.is-active]="mapMode() === 'country'"
-            (click)="setMapMode('country')"
-          >
-            <tabler-icon icon="flag" [size]="13" />
-            By Country
-          </button>
-        </div>
-      </header>
-
-      <div
-        #mapHost
-        class="demand-map"
-        [class.mode-region]="mapMode() === 'region'"
-        [class.is-panning]="isPanning()"
-        role="img"
-        aria-label="Click a country or region to see query counts. Drag to pan, scroll to zoom."
-        (wheel)="onMapWheel($event)"
-        (mousedown)="onPanStart($event)"
-        (mousemove)="onPanMove($event)"
-        (mouseup)="onPanEnd()"
-        (mouseleave)="onPanEnd()"
-        (click)="onMapClick($event)"
-      >
-        <div
-          class="demand-map-pan"
-          [style.transform]="mapTransform()"
-          [innerHTML]="mapSvg()"
-        ></div>
-
-        <div class="demand-map-zoom" aria-label="Zoom controls">
-          <button type="button" (click)="zoomIn()"    aria-label="Zoom in">
-            <tabler-icon icon="plus" [size]="14" />
-          </button>
-          <button type="button" (click)="zoomOut()"   aria-label="Zoom out">
-            <tabler-icon icon="minus" [size]="14" />
-          </button>
-          <button type="button" (click)="resetView()" aria-label="Reset view">
-            <tabler-icon icon="refresh" [size]="14" />
-          </button>
-        </div>
-
-        @if (mapSelection(); as sel) {
-          <div class="demand-map-tooltip">
-            <div class="demand-map-tooltip-name">{{ sel.name }}</div>
-            <div class="demand-map-tooltip-value">{{ sel.queries }} queries</div>
-          </div>
-        }
-      </div>
-    </article>
-  </section>
-
   <!-- Row 4: Prompt Subcategories table -->
   <section class="analysis-subcat-section">
     <article class="card">
@@ -366,25 +200,29 @@
 
           <p class="sub-insight-text" [innerHTML]="subDrawerAiInsight()"></p>
 
-          <div class="sub-insight-grid">
-            <div class="sub-insight-block">
-              <h4 class="sub-insight-block-title">Top VPUs by Engagement</h4>
-              <ul class="sub-insight-list">
-                @for (v of d.topVpus; track v) {
-                  <li>{{ v }}</li>
-                }
-              </ul>
-            </div>
+          <!-- Hidden: Top VPUs by Engagement + Top Collections.
+               Wrap content in @if(false) so it's easy to re-enable later. -->
+          @if (false) {
+            <div class="sub-insight-grid">
+              <div class="sub-insight-block">
+                <h4 class="sub-insight-block-title">Top VPUs by Engagement</h4>
+                <ul class="sub-insight-list">
+                  @for (v of d.topVpus; track v) {
+                    <li>{{ v }}</li>
+                  }
+                </ul>
+              </div>
 
-            <div class="sub-insight-block">
-              <h4 class="sub-insight-block-title">Top Collections</h4>
-              <ul class="sub-insight-list">
-                @for (c of d.topCollections; track c) {
-                  <li><a class="link-cell" [routerLink]="['/assets/collection', slugFor(c)]">{{ c }}</a></li>
-                }
-              </ul>
+              <div class="sub-insight-block">
+                <h4 class="sub-insight-block-title">Top Collections</h4>
+                <ul class="sub-insight-list">
+                  @for (c of d.topCollections; track c) {
+                    <li><a class="link-cell" [routerLink]="['/assets/collection', slugFor(c)]">{{ c }}</a></li>
+                  }
+                </ul>
+              </div>
             </div>
-          </div>
+          }
         </section>
 
         <!-- Prompts in the category -->

@@ -1,5 +1,6 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { TablerIconComponent } from '@tabler/icons-angular';
 import { AiChatService } from './shared/ai-chat.service';
 import { ScrollNavService } from './shared/scroll-nav.service';
@@ -9,7 +10,10 @@ type Workspace = 'wb' | 'ops';
 
 interface NavLink {
   label: string;
-  icon: string;
+  /** Tabler icon name — used for footer links (Help) and the sidebar toggle. */
+  icon?: string;
+  /** Path to a custom SVG (under public/), used for main section nav. */
+  svg?: string;
   sectionId?: string;
 }
 
@@ -32,13 +36,12 @@ export class App {
   readonly expanded = signal(false);
 
   readonly nav: NavLink[] = [
-    { label: 'Home', icon: 'home', sectionId: 'dashboard' },
-    { label: 'Collections', icon: 'database', sectionId: 'collections' },
-    { label: 'Agents', icon: 'robot', sectionId: 'agents' },
-    { label: 'Prompts', icon: 'messages', sectionId: 'prompts' },
-    { label: 'Users', icon: 'users-group', sectionId: 'users' },
-    { label: 'Feedback', icon: 'message-check', sectionId: 'feedback' },
-    { label: 'Performance', icon: 'gauge', sectionId: 'performance' },
+    { label: 'Usage',       svg: 'icons/collections.svg', sectionId: 'dashboard' },
+    { label: 'Prompts',     svg: 'icons/prompts.svg',     sectionId: 'prompts' },
+    { label: 'Collections', svg: 'icons/usage.svg',       sectionId: 'collections' },
+    { label: 'Agents',      svg: 'icons/agents.svg',      sectionId: 'agents' },
+    { label: 'Users',       svg: 'icons/users.svg',       sectionId: 'users' },
+    { label: 'Performance', svg: 'icons/performance.svg', sectionId: 'performance' },
   ];
 
   readonly footerLinks: NavLink[] = [
@@ -54,6 +57,21 @@ export class App {
   private readonly router = inject(Router);
   private readonly scrollNav = inject(ScrollNavService);
   readonly activeSection = this.scrollNav.activeSection;
+
+  /** True on the one-page-scroll landing routes (/, /prompts, /assets, /users,
+   *  /feedback, /performance). False on level-2 detail pages like
+   *  /assets/collection/:slug, /assets/agent/:slug, /prompts/analysis. */
+  readonly isLandingPage = signal(this.computeIsLanding(this.router.url));
+
+  constructor() {
+    this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => this.isLandingPage.set(this.computeIsLanding(e.urlAfterRedirects)));
+  }
+
+  private computeIsLanding(url: string): boolean {
+    return url === '/' || /^\/(assets|prompts|users|feedback|performance)(\?|$)/.test(url);
+  }
 
   toggle() {
     this.expanded.update((v) => !v);

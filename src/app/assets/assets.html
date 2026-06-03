@@ -1,22 +1,17 @@
-<header class="page-header">
-  <div class="page-header-title">
-    @if (mode() === 'collections') {
-      <h1 class="title">Collections</h1>
-    } @else {
-      <h1 class="title">Agents</h1>
-    }
-  </div>
-
-  <div class="assets-filter-bar">
-    <app-hier-filter
-      placeholder="Select Region/Country"
-      [groups]="regionGroups"
-      [initialSelected]="initialRegionCountry"
-    />
-    <app-hier-filter placeholder="Select Vertical/Sector" [groups]="verticalGroups" />
-    <app-hier-filter placeholder="Select VPUs"            [groups]="vpuGroups" />
-    <app-date-range-filter />
-  </div>
+<header class="section-head">
+  <span class="section-head-row">
+    <span class="section-icon">
+      @if (mode() === 'collections') {
+        <img src="icons/usage.svg" alt="" />
+      } @else {
+        <img src="icons/agents.svg" alt="" />
+      }
+    </span>
+    <span class="section-title">
+      @if (mode() === 'collections') { Collections } @else { Agents }
+    </span>
+  </span>
+  <span class="section-rule"></span>
 </header>
 
 @if (mode() === 'collections') {
@@ -39,133 +34,6 @@
         }
       </article>
     }
-  </section>
-
-  <!-- Global Usage map | VPU Usage panel -->
-  <section class="cd-panels cd-panels--two">
-    <article class="cd-panel">
-      <header class="cd-panel-head-row">
-        <h3 class="cd-panel-title">Global Usage</h3>
-        <div class="cd-map-toggle">
-          <button
-            type="button"
-            class="cd-map-btn"
-            [class.is-active]="mapMode() === 'region'"
-            (click)="setMapMode('region')"
-          >
-            <tabler-icon icon="affiliate" [size]="13" />
-            By Region
-          </button>
-          <button
-            type="button"
-            class="cd-map-btn"
-            [class.is-active]="mapMode() === 'country'"
-            (click)="setMapMode('country')"
-          >
-            <tabler-icon icon="flag" [size]="13" />
-            By Country
-          </button>
-        </div>
-      </header>
-      <div
-        #mapHost
-        class="cd-map"
-        [class.is-panning]="isMapPanning()"
-        (wheel)="onMapWheel($event)"
-        (mousedown)="onMapPanStart($event)"
-        (mousemove)="onMapPanMove($event)"
-        (mouseup)="onMapPanEnd()"
-        (mouseleave)="onMapPanEnd()"
-        (click)="onMapClick($event)"
-      >
-        <div
-          class="cd-map-pan"
-          [style.transform]="mapTransform()"
-          [innerHTML]="mapSvg()"
-        ></div>
-
-        <div class="cd-map-zoom">
-          <button type="button" (click)="mapZoomIn(); $event.stopPropagation()"    aria-label="Zoom in">
-            <tabler-icon icon="plus" [size]="14" />
-          </button>
-          <button type="button" (click)="mapZoomOut(); $event.stopPropagation()"   aria-label="Zoom out">
-            <tabler-icon icon="minus" [size]="14" />
-          </button>
-          <button type="button" (click)="mapResetView(); $event.stopPropagation()" aria-label="Reset view">
-            <tabler-icon icon="refresh" [size]="14" />
-          </button>
-        </div>
-      </div>
-
-      @if (mapSelection(); as sel) {
-        <div class="cd-map-tooltip">
-          <div class="cd-map-tooltip-name">{{ sel.name }}</div>
-          <div class="cd-map-tooltip-value">{{ sel.queries }} queries</div>
-        </div>
-      }
-    </article>
-
-    <article class="cd-panel">
-      <header class="vpu-breakdown-head">
-        <h3 class="cd-panel-title">VPU Breakdown</h3>
-        <div class="vpu-mode-tabs" role="tablist" aria-label="VPU breakdown mode">
-          <button
-            type="button"
-            class="vpu-mode-tab"
-            role="tab"
-            [class.is-active]="vpuBreakdownMode() === 'usage'"
-            [attr.aria-selected]="vpuBreakdownMode() === 'usage'"
-            (click)="setVpuBreakdownMode('usage')"
-          >Usage</button>
-          <button
-            type="button"
-            class="vpu-mode-tab"
-            role="tab"
-            [class.is-active]="vpuBreakdownMode() === 'contribution'"
-            [attr.aria-selected]="vpuBreakdownMode() === 'contribution'"
-            (click)="setVpuBreakdownMode('contribution')"
-          >Contribution</button>
-        </div>
-      </header>
-
-      @if (vpuBreakdownMode() === 'usage') {
-        <div class="vpu-headline">
-          <span class="vpu-headline-value">{{ vpuUsage.reaches }}</span>
-          <span class="vpu-headline-suffix">of {{ vpuUsage.totalVpus }} VPUs</span>
-          <span class="vpu-headline-sub">accessed at least one collection</span>
-        </div>
-
-        <ul class="vpu-list">
-          @for (v of vpuUsage.top; track v.code) {
-            <li class="vpu-row">
-              <span class="vpu-row-code">{{ v.code }}</span>
-              <span class="vpu-row-name">{{ v.name }}</span>
-              <span class="vpu-row-bar">
-                <span class="vpu-row-bar-fill" [style.width.%]="v.pct"></span>
-              </span>
-              <span class="vpu-row-pct">{{ v.pct }}%</span>
-            </li>
-          }
-        </ul>
-      } @else {
-        <div class="vpu-pie-wrap">
-          <svg class="vpu-pie-svg" viewBox="0 0 100 100" aria-label="VPU contribution pie chart">
-            @for (s of vpuContributionSlices(); track s.code) {
-              <path [attr.d]="s.pathD" [attr.fill]="s.color" stroke="#FFFFFF" stroke-width="0.6" />
-            }
-          </svg>
-          <ul class="vpu-pie-legend">
-            @for (s of vpuContributionSlices(); track s.code) {
-              <li class="has-tooltip" [attr.data-tooltip]="s.name">
-                <span class="vpu-pie-dot" [style.background]="s.color"></span>
-                <span class="vpu-pie-legend-label">{{ s.code }}</span>
-                <span class="vpu-pie-legend-pct">{{ s.pct }}%</span>
-              </li>
-            }
-          </ul>
-        </div>
-      }
-    </article>
   </section>
 
   <section class="registry-card">
@@ -237,114 +105,6 @@
       }
     </article>
   }
-</section>
-
-<section class="canvas-card">
-  <header class="canvas-head">
-    <h2 class="canvas-title">Agent Breakdown</h2>
-  </header>
-
-  <header class="canvas-toolbar">
-    <div class="summary-pills">
-      <span class="summary-pill">
-        <span class="pill-dot good"></span>{{ current().highCount }} High
-      </span>
-      <span class="summary-pill">
-        <span class="pill-dot warn"></span>{{ current().mediumCount }} Medium
-      </span>
-      <span class="summary-pill">
-        <span class="pill-dot bad"></span>{{ current().lowCount }} Low
-      </span>
-      <span class="last-synced">
-        <tabler-icon icon="refresh" [size]="14" />Last Synced: 2m ago
-      </span>
-    </div>
-  </header>
-
-  <div
-    #canvasWrap
-    class="canvas-wrap"
-    [class.is-dragging]="dragging()"
-    [style.background-position]="bgPosition()"
-    [style.background-size]="bgSize()"
-    (mousedown)="onCanvasMouseDown($event)"
-    (mousemove)="onCanvasMouseMove($event)"
-    (mouseup)="onCanvasMouseUp()"
-    (mouseleave)="onCanvasMouseUp()"
-    (wheel)="onWheel($event)"
-  >
-    <div class="canvas-controls" (mousedown)="$event.stopPropagation()" (wheel)="$event.stopPropagation()">
-      <button type="button" (click)="resetView()" aria-label="Reset view">
-        <tabler-icon icon="arrows-move" [size]="18" />
-      </button>
-      <button type="button" (click)="zoomIn()" aria-label="Zoom in">
-        <tabler-icon icon="plus" [size]="18" />
-      </button>
-      <button type="button" (click)="zoomOut()" aria-label="Zoom out">
-        <tabler-icon icon="minus" [size]="18" />
-      </button>
-    </div>
-
-    <div
-      class="canvas"
-      [style.width.px]="viewW"
-      [style.height.px]="viewH"
-      [style.transform]="transform()"
-    >
-      <svg
-        class="canvas-lines"
-        [attr.viewBox]="'0 0 ' + viewW + ' ' + viewH"
-        preserveAspectRatio="none"
-      >
-        @for (line of lines(); track line.key) {
-          <path
-            [attr.d]="line.d"
-            fill="none"
-            [attr.stroke]="line.color"
-            stroke-width="1.6"
-            stroke-opacity="0.75"
-          />
-        }
-      </svg>
-
-      @for (n of current().nodes; track n.id) {
-        <article
-          class="node"
-          [attr.data-usage]="n.usage"
-          [style.left.px]="n.x"
-          [style.top.px]="n.y"
-          [style.width.px]="cardW"
-          (mousedown)="$event.stopPropagation()"
-        >
-          <header class="node-head">
-            <span class="usage-dot" [attr.data-usage]="n.usage"></span>
-            <span class="usage-label">
-              {{ n.usage === 'high' ? 'High Usage' : n.usage === 'medium' ? 'Medium Usage' : 'Low Usage' }}
-            </span>
-          </header>
-
-          <div class="node-body">
-            <tabler-icon
-              [icon]="n.level === 'leaf' ? 'book-2' : 'user'"
-              [size]="14"
-            />
-            <span class="node-label">{{ n.label }}</span>
-          </div>
-
-          @if (n.queries !== undefined) {
-            <span class="node-queries">{{ n.queries }} queries</span>
-          }
-
-          <a
-            class="node-review"
-            [routerLink]="['/assets/agent', n.id]"
-          >
-            Review <tabler-icon icon="chevron-right" [size]="14" />
-          </a>
-        </article>
-      }
-    </div>
-  </div>
 </section>
 }
 

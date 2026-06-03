@@ -1,144 +1,95 @@
-<header class="page-header">
-  <div class="page-header-title">
-    <h1 class="title">Prompts</h1>
-  </div>
-
-  <div class="prompts-filter-bar">
-    <app-hier-filter
-      placeholder="Select Region/Country"
-      [groups]="regionGroups"
-      [initialSelected]="initialRegionCountry"
-    />
-    <app-hier-filter placeholder="Select VPUs" [groups]="vpuGroups" />
-    <app-date-range-filter />
-  </div>
+<header class="section-head">
+  <span class="section-head-row">
+    <span class="section-icon">
+      <img src="icons/prompts.svg" alt="" />
+    </span>
+    <span class="section-title">Prompts</span>
+  </span>
+  <span class="section-rule"></span>
 </header>
 
-<!-- Prompt Intent Categories | Knowledge Friction Signals -->
-<section class="prompts-row">
-  <article class="card categories-card">
-    <header class="categories-head">
-      <h3 class="card-title">Prompt Intent Categories</h3>
-      <div class="tm-mode-toggle" role="group" aria-label="Treemap mode">
-        <button
-          type="button"
-          class="tm-mode-btn"
-          [class.is-active]="tmMode() === 'volume'"
-          (click)="setTmMode('volume')"
-        >By Volume</button>
-        <button
-          type="button"
-          class="tm-mode-btn"
-          [class.is-active]="tmMode() === 'repeat'"
-          (click)="setTmMode('repeat')"
-        >By Repeat Rate</button>
-      </div>
-    </header>
-
-    <div class="kpt-tabs">
-      @for (tab of kptTabDefs; track tab.id) {
-        <button
-          type="button"
-          class="kpt-tab"
-          [class.is-active]="activeTab() === tab.id"
-          (click)="activeTab.set(tab.id)"
-        >{{ tab.label }}</button>
-      }
+<article class="card categories-card">
+  <header class="categories-head">
+    <h3 class="card-title">Prompt Intent Categories</h3>
+    <div class="tm-mode-toggle" role="group" aria-label="Treemap mode">
+      <button
+        type="button"
+        class="tm-mode-btn"
+        [class.is-active]="tmMode() === 'volume'"
+        (click)="setTmMode('volume')"
+      >By Volume</button>
+      <button
+        type="button"
+        class="tm-mode-btn"
+        [class.is-active]="tmMode() === 'repeat'"
+        (click)="setTmMode('repeat')"
+      >By Repeat Rate</button>
     </div>
+  </header>
 
-    <div class="treemap">
-      @for (row of activeTreemap(); track $index; let rowIdx = $index) {
-        <div class="treemap-row" [style.flex]="rowFlex(row)">
-          @for (t of row; track t.id) {
-            <a
-              class="treemap-cell"
-              [class.is-trending]="t.trending"
-              [class.is-hovered]="hoveredTopic()?.id === t.id"
-              [style.flex]="t.pct"
-              [style.background]="t.color"
-              [routerLink]="['/prompts/analysis']"
-              [queryParams]="{ kpt: activeTab(), topic: t.id }"
-              (mouseenter)="hoveredTopic.set(t)"
-              (mouseleave)="hoveredTopic.set(null)"
-            >
-              <div class="cell-head">
-                <div class="cell-name">{{ t.name }}</div>
-                @if (t.trending) {
-                  <span class="cell-trending">
-                    <tabler-icon icon="trending-up" [size]="12" />
-                    Emerging
-                  </span>
-                }
-              </div>
-              <div class="cell-meta">
-                <span class="cell-pct">{{ t.pct }}%</span>
-                <span class="cell-dot">·</span>
-                <span class="cell-count">{{ t.count }} prompts</span>
-              </div>
+  <div class="kpt-tabs">
+    @for (tab of kptTabDefs; track tab.id) {
+      <button
+        type="button"
+        class="kpt-tab"
+        [class.is-active]="activeTab() === tab.id"
+        (click)="activeTab.set(tab.id)"
+      >{{ tab.label }}</button>
+    }
+  </div>
 
-              @if (hoveredTopic()?.id === t.id && t.prompts?.length) {
-                <div class="topic-tooltip" [attr.data-row]="rowIdx">
-                  <div class="tip-head">
-                    <span class="tip-dot" [style.background]="t.color"></span>
-                    <span class="tip-name">{{ t.name }}</span>
-                  </div>
-                  <div class="tip-meta">
-                    <span>{{ t.count }} prompts</span>
-                    <span class="dot-sep">·</span>
-                    <span>{{ t.pct }}% share</span>
-                  </div>
-                  <div class="tip-section">Top 3 example prompts</div>
-                  <ul class="tip-prompts">
-                    @for (p of t.prompts; track p) {
-                      <li>{{ p }}</li>
-                    }
-                  </ul>
-                </div>
-              }
-            </a>
-          }
-        </div>
-      }
-    </div>
-  </article>
-
-  <article class="card friction-signals-card">
-    <header class="signals-head">
-      <h3 class="card-title">Knowledge Friction Signals</h3>
-      <p class="signals-sub">Where users are struggling most</p>
-    </header>
-
-    <ul class="signals-list">
-      @for (f of frictionSignals; track $index) {
-        <li class="signal-item" [attr.data-domain]="f.domain">
+  <div class="treemap">
+    @for (row of activeTreemap(); track $index; let rowIdx = $index) {
+      <div class="treemap-row" [style.flex]="rowFlex(row)">
+        @for (t of row; track t.id) {
           <a
-            class="signal-link"
+            class="treemap-cell"
+            [class.is-trending]="t.trending"
+            [class.is-hovered]="hoveredTopic()?.id === t.id"
+            [style.flex]="t.pct"
+            [style.background]="t.color"
             [routerLink]="['/prompts/analysis']"
-            [queryParams]="{ kpt: kptForDomain(f.domain), topic: f.topicId }"
+            [queryParams]="{ kpt: activeTab(), topic: t.id }"
+            (mouseenter)="hoveredTopic.set(t)"
+            (mouseleave)="hoveredTopic.set(null)"
           >
-            <div class="signal-context">
-              <span class="signal-domain-tag" [attr.data-domain]="f.domain">
-                {{ domainLabel(f.domain) }}
-              </span>
-              <span class="signal-topic">{{ f.topic }}</span>
-              <span class="signal-volume">
-                <tabler-icon icon="message-circle-2" [size]="14" />
-                {{ f.volume }} {{ f.volumeLabel }}
-              </span>
+            <div class="cell-head">
+              <div class="cell-name">{{ t.name }}</div>
+              @if (t.trending) {
+                <span class="cell-trending">
+                  <tabler-icon icon="trending-up" [size]="12" />
+                  Emerging
+                </span>
+              }
+            </div>
+            <div class="cell-meta">
+              <span class="cell-pct">{{ t.pct }}%</span>
+              <span class="cell-dot">·</span>
+              <span class="cell-count">{{ t.count }} prompts</span>
             </div>
 
-            <div class="signal-metric">
-              <span class="signal-metric-value">
-                @if (f.kind === 'dislike') {
-                  <tabler-icon class="signal-metric-icon" icon="thumb-down" [size]="18" />
-                }
-                {{ f.metricValue }}{{ f.metricUnit }}
-              </span>
-              <span class="signal-metric-caption">{{ f.metricCaption }}</span>
-            </div>
+            @if (hoveredTopic()?.id === t.id && t.prompts?.length) {
+              <div class="topic-tooltip" [attr.data-row]="rowIdx">
+                <div class="tip-head">
+                  <span class="tip-dot" [style.background]="t.color"></span>
+                  <span class="tip-name">{{ t.name }}</span>
+                </div>
+                <div class="tip-meta">
+                  <span>{{ t.count }} prompts</span>
+                  <span class="dot-sep">·</span>
+                  <span>{{ t.pct }}% share</span>
+                </div>
+                <div class="tip-section">Top 3 example prompts</div>
+                <ul class="tip-prompts">
+                  @for (p of t.prompts; track p) {
+                    <li>{{ p }}</li>
+                  }
+                </ul>
+              </div>
+            }
           </a>
-        </li>
-      }
-    </ul>
-  </article>
-</section>
+        }
+      </div>
+    }
+  </div>
+</article>
