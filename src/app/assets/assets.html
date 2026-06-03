@@ -8,7 +8,7 @@
       }
     </span>
     <span class="section-title">
-      @if (mode() === 'collections') { Collections } @else { Agents }
+      @if (mode() === 'collections') { Collections } @else { Agents & Tasks }
     </span>
   </span>
   <span class="section-rule"></span>
@@ -45,13 +45,12 @@
       <thead>
         <tr>
           @for (col of [
-            { key: 'name',        label: 'Name'            },
-            { key: 'status',      label: 'Curation Status' },
-            { key: 'verticals',   label: 'Vertical(s)'     },
-            { key: 'sectors',     label: 'Sector(s)'       },
-            { key: 'lastUpdated', label: 'Last Updated'    },
-            { key: 'utilization', label: 'Utilization Rate'},
-            { key: 'queries',     label: 'Total Queries'   }
+            { key: 'name',        label: 'Collection Name'  },
+            { key: 'status',      label: 'Curation Status'  },
+            { key: 'verticals',   label: 'Vertical'         },
+            { key: 'queries',     label: 'Total Queries'    },
+            { key: 'utilization', label: 'Usage'            },
+            { key: 'lastUpdated', label: 'Last Updated'     }
           ]; track col.key) {
             <th>
               <button type="button" class="reg-sort-th" (click)="toggleRegSort($any(col.key))">
@@ -73,10 +72,16 @@
             <td><a class="reg-cell-link" [routerLink]="['/assets/collection', slugFor(r.name)]">{{ r.name }}</a></td>
             <td><span class="reg-cell-link">{{ r.status }}</span></td>
             <td><span class="reg-cell-link">{{ r.verticals.join(', ') }}</span></td>
-            <td><span class="reg-cell-link">{{ r.sectors.join(', ') }}</span></td>
-            <td><span class="reg-cell-link">{{ r.lastUpdatedDisplay }}</span></td>
-            <td><span class="reg-cell-link">{{ r.utilization }}%</span></td>
             <td><span class="reg-cell-link">{{ formatQueries(r.queries) }}</span></td>
+            <td>
+              <div class="usage-bar">
+                <div class="usage-bar-track">
+                  <div class="usage-bar-fill" [style.width.%]="r.utilization"></div>
+                </div>
+                <span class="usage-bar-pct">{{ r.utilization }}%</span>
+              </div>
+            </td>
+            <td><span class="reg-cell-link">{{ r.lastUpdatedDisplay }}</span></td>
           </tr>
         }
       </tbody>
@@ -105,6 +110,45 @@
       }
     </article>
   }
+</section>
+
+<!-- Agents & Tasks: two side-by-side ranked lists (prompts + actions) -->
+<section class="agents-tasks-row">
+  <article class="kpi-card vpu-rank-card">
+    <h3 class="kpi-card-title">Usage of Agents by Prompts</h3>
+    <ol class="vpu-rank-list">
+      @for (a of agentPromptUsage; track a.name; let i = $index) {
+        <li class="vpu-rank-row vpu-rank-row--with-bar">
+          <span class="vpu-rank-num">{{ i + 1 }}</span>
+          <span class="vpu-rank-name">{{ a.name }}</span>
+          <span class="vpu-rank-bar">
+            <span class="vpu-rank-bar-track">
+              <span class="vpu-rank-bar-fill" [style.width.%]="(a.prompts / maxAgentPrompts()) * 100"></span>
+            </span>
+          </span>
+          <span class="vpu-rank-metric">{{ a.prompts }} <span class="vpu-rank-metric-unit">prompts</span></span>
+        </li>
+      }
+    </ol>
+  </article>
+
+  <article class="kpi-card vpu-rank-card">
+    <h3 class="kpi-card-title">Actions</h3>
+    <ol class="vpu-rank-list">
+      @for (d of actionDownloads; track d.label; let i = $index) {
+        <li class="vpu-rank-row vpu-rank-row--with-bar">
+          <span class="vpu-rank-num">{{ i + 1 }}</span>
+          <span class="vpu-rank-name">{{ d.label }} downloads</span>
+          <span class="vpu-rank-bar">
+            <span class="vpu-rank-bar-track">
+              <span class="vpu-rank-bar-fill" [style.width.%]="(d.count / maxActionDownloads()) * 100"></span>
+            </span>
+          </span>
+          <span class="vpu-rank-metric">{{ d.count }} <span class="vpu-rank-metric-unit">files</span></span>
+        </li>
+      }
+    </ol>
+  </article>
 </section>
 }
 

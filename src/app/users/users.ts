@@ -124,19 +124,21 @@ export class Users {
     { title: 'Exploration Depth',           metrics: [{ value: '3.2',   delta: '+0.3' }], sub: 'page views per session' },
   ];
 
-  // ---- Top Engaged / Highest Growth VPU cards (ranked top 3 by visits) ----
-  // Real ranking from Power BI Adoption-by-VPU table.
-  readonly topEngagedVpus: { code: string; name: string; users: number }[] = [
-    { code: 'AFWW1', name: 'Western & Central Africa — Country Unit', users: 100 },
-    { code: 'AFCE2', name: 'Eastern & Southern Africa — Country Unit 2', users: 92 },
-    { code: 'AFCE1', name: 'Eastern & Southern Africa — Country Unit 1', users: 86 },
-  ];
-
-  // Growth values are illustrative; the underlying VPU codes are real Power BI codes.
-  readonly highestGrowthVpus: { code: string; name: string; growthPct: number }[] = [
-    { code: 'SACFP', name: 'South Asia — Country Fiscal & Policy', growthPct: 32 },
-    { code: 'MNCPX', name: 'MENA — Country Practice Unit',         growthPct: 22 },
-    { code: 'AECE3', name: 'Eastern & Southern Africa — Country Unit 3', growthPct: 18 },
+  // ---- Top VPUs by adoption + growth (merged table) ----
+  // Codes are real Power BI VPU codes; adoption/growth values are illustrative.
+  readonly vpuAdoptionRows: {
+    code: string;
+    name: string;
+    uniqueUsers: number;
+    adoptionPct: number;
+    growthPct: number;
+  }[] = [
+    { code: 'AFWW1', name: 'Western & Central Africa — Country Unit',     uniqueUsers: 100, adoptionPct: 24, growthPct: 12 },
+    { code: 'AFCE2', name: 'Eastern & Southern Africa — Country Unit 2',  uniqueUsers:  92, adoptionPct: 22, growthPct:  9 },
+    { code: 'AFCE1', name: 'Eastern & Southern Africa — Country Unit 1',  uniqueUsers:  86, adoptionPct: 20, growthPct:  6 },
+    { code: 'SACFP', name: 'South Asia — Country Fiscal & Policy',        uniqueUsers:  74, adoptionPct: 19, growthPct: 32 },
+    { code: 'MNCPX', name: 'MENA — Country Practice Unit',                uniqueUsers:  68, adoptionPct: 17, growthPct: 22 },
+    { code: 'AECE3', name: 'Eastern & Southern Africa — Country Unit 3',  uniqueUsers:  62, adoptionPct: 16, growthPct: 18 },
   ];
 
   // ---- VPU-driven scatter + segmentation ----
