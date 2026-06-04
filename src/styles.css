@@ -756,9 +756,9 @@ tabler-icon {
   gap: 16px;
 }
 
-.kpi-grid--2 { grid-template-columns: repeat(2, 1fr); }
-.kpi-grid--4 { grid-template-columns: repeat(4, 1fr); }
-.kpi-grid--5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-grid--2 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.kpi-grid--4 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi-grid--5 { grid-template-columns: repeat(5, 1fr); gap: 16px; }
 
 .kpi-card {
   background: #FFFFFF;

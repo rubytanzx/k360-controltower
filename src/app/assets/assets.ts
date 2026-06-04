@@ -201,20 +201,20 @@ export class Assets {
     },
   ];
 
-  // ----- Agents & Tasks — usage of agents by prompts -----
+  // ----- Tasks — tool invocations (formerly "Usage of Agents by Prompts") -----
   readonly agentPromptUsage: { name: string; prompts: number }[] = [
-    { name: 'TOR Genie',           prompts: 248 },
-    { name: 'Synthesis',           prompts: 197 },
-    { name: 'Sherlock',            prompts: 142 },
-    { name: 'Lessons Explorer',    prompts:  52 },
+    { name: 'TOR Genie',     prompts: 248 },
+    { name: 'Sherlock',      prompts: 197 },
+    { name: 'Lessons',       prompts: 142 },
+    { name: 'Expert Twins',  prompts:  52 },
   ];
 
-  // ----- Agents & Tasks — actions (document downloads) -----
+  // ----- Tasks — downloads -----
   readonly actionDownloads: { label: string; count: number }[] = [
-    { label: 'TORs',       count: 52 },
-    { label: 'Summary',    count: 38 },
-    { label: 'Projects',   count: 18 },
-    { label: 'Lessons',    count: 12 },
+    { label: 'TORs Downloads',     count: 52 },
+    { label: 'Summary Downloads',  count: 38 },
+    { label: 'Projects Downloads', count: 18 },
+    { label: 'Lessons Downloads',  count: 12 },
   ];
 
   /** Largest value in each ranked list — used to scale the slim bar widths. */
@@ -230,23 +230,16 @@ export class Assets {
   readonly overviewKpis: OverviewKpi[] = [
     {
       title: 'Total Collections',
-      metrics: [{ value: '128',   delta: '+6' }],
-      sub: '16,201 resources',
-    },
-    {
-      title: 'Knowledge Coverage',
-      metrics: [{ value: '78%',   delta: '+5pp' }],
-      sub: 'of answers cite K360 sources',
-    },
-    {
-      title: 'Priority Collections Integrated',
-      metrics: [{ value: '84%',   delta: '+12pp' }],
-      sub: '108 of 128 onboarded',
+      metrics: [{ value: '128' }],
+      sub: '5,230 resources',
     },
     {
       title: 'Curated Resources',
-      metrics: [{ value: '4,230', delta: '+9%' }],
-      sub: 'of 16,201 total resources',
+      metrics: [{ value: '4,230' }],
+    },
+    {
+      title: 'Accessed Collections',
+      metrics: [{ value: '95' }],
     },
   ];
 

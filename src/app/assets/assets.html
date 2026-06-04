@@ -4,11 +4,11 @@
       @if (mode() === 'collections') {
         <img src="icons/usage.svg" alt="" />
       } @else {
-        <img src="icons/agents.svg" alt="" />
+        <img src="icons/tasks.svg" alt="" />
       }
     </span>
     <span class="section-title">
-      @if (mode() === 'collections') { Collections } @else { Agents & Tasks }
+      @if (mode() === 'collections') { Collections } @else { Tasks }
     </span>
   </span>
   <span class="section-rule"></span>
@@ -16,7 +16,7 @@
 
 @if (mode() === 'collections') {
   <!-- KPI cards — reuse the homepage .kpi-card / .kpi-grid components -->
-  <section class="kpi-grid kpi-grid--4">
+  <section class="kpi-grid kpi-grid--3">
     @for (k of overviewKpis; track k.title) {
       <article class="kpi-card">
         <h3 class="kpi-card-title">{{ k.title }}</h3>
@@ -46,12 +46,13 @@
       <thead>
         <tr>
           @for (col of [
-            { key: 'name',        label: 'Collection Name'  },
+            { key: 'name',        label: 'Name'             },
             { key: 'status',      label: 'Curation Status'  },
-            { key: 'verticals',   label: 'Vertical'         },
-            { key: 'queries',     label: 'Total Queries'    },
-            { key: 'utilization', label: 'Usage'            },
-            { key: 'lastUpdated', label: 'Last Updated'     }
+            { key: 'verticals',   label: 'Vertical(s)'      },
+            { key: 'sectors',     label: 'Sector(s)'        },
+            { key: 'lastUpdated', label: 'Last Updated'     },
+            { key: 'utilization', label: 'Retrieval Rate'   },
+            { key: 'queries',     label: 'Total Queries'    }
           ]; track col.key) {
             <th>
               <button type="button" class="reg-sort-th" (click)="toggleRegSort($any(col.key))">
@@ -73,16 +74,10 @@
             <td><a class="reg-cell-link" [routerLink]="['/assets/collection', slugFor(r.name)]">{{ r.name }}</a></td>
             <td><span class="reg-cell-link">{{ r.status }}</span></td>
             <td><span class="reg-cell-link">{{ r.verticals.join(', ') }}</span></td>
-            <td><span class="reg-cell-link">{{ formatQueries(r.queries) }}</span></td>
-            <td>
-              <div class="usage-bar">
-                <div class="usage-bar-track">
-                  <div class="usage-bar-fill" [style.width.%]="r.utilization"></div>
-                </div>
-                <span class="usage-bar-pct">{{ r.utilization }}%</span>
-              </div>
-            </td>
+            <td><span class="reg-cell-link">{{ r.sectors.join(', ') }}</span></td>
             <td><span class="reg-cell-link">{{ r.lastUpdatedDisplay }}</span></td>
+            <td><span class="reg-cell-link">{{ r.utilization }}%</span></td>
+            <td><span class="reg-cell-link">{{ formatQueries(r.queries) }}</span></td>
           </tr>
         }
       </tbody>
@@ -92,32 +87,10 @@
 
 
 @if (mode() === 'agents') {
-<!-- Agents KPIs (homepage-style cards) -->
-<section class="kpi-grid kpi-grid--4">
-  @for (k of agentsKpis; track k.title) {
-    <article class="kpi-card">
-      <h3 class="kpi-card-title">{{ k.title }}</h3>
-      <div class="kpi-metrics">
-        @for (m of k.metrics; track $index) {
-          <div class="kpi-metric">
-            <span class="kpi-metric-value">{{ m.value }}</span>
-            @if (m.label) { <span class="kpi-metric-label">{{ m.label }}</span> }
-            @if (m.delta) { <span class="kpi-metric-delta">{{ m.delta }}</span> }
-          </div>
-        }
-      </div>
-      @if (k.sub) {
-        <hr class="kpi-card-rule" />
-        <p class="kpi-card-sub">{{ k.sub }}</p>
-      }
-    </article>
-  }
-</section>
-
-<!-- Agents & Tasks: two side-by-side ranked lists (prompts + actions) -->
+<!-- Tasks: two side-by-side ranked lists (tool invocations + downloads) -->
 <section class="agents-tasks-row">
   <article class="kpi-card vpu-rank-card">
-    <h3 class="kpi-card-title">Usage of Agents by Prompts</h3>
+    <h3 class="kpi-card-title">Tool Invocations</h3>
     <ol class="vpu-rank-list">
       @for (a of agentPromptUsage; track a.name; let i = $index) {
         <li class="vpu-rank-row vpu-rank-row--with-bar">
@@ -135,12 +108,12 @@
   </article>
 
   <article class="kpi-card vpu-rank-card">
-    <h3 class="kpi-card-title">Actions</h3>
+    <h3 class="kpi-card-title">Downloads</h3>
     <ol class="vpu-rank-list">
       @for (d of actionDownloads; track d.label; let i = $index) {
         <li class="vpu-rank-row vpu-rank-row--with-bar">
           <span class="vpu-rank-num">{{ i + 1 }}</span>
-          <span class="vpu-rank-name">{{ d.label }} downloads</span>
+          <span class="vpu-rank-name">{{ d.label }}</span>
           <span class="vpu-rank-bar">
             <span class="vpu-rank-bar-track">
               <span class="vpu-rank-bar-fill" [style.width.%]="(d.count / maxActionDownloads()) * 100"></span>
