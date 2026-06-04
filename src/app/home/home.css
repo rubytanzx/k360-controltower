@@ -12,6 +12,13 @@
   scroll-snap-stop: normal;
 }
 
+/* Vertical rhythm between nested child components (e.g. Usage section
+   stacks dashboard / prompts / users with no inner section headers). */
+.home-section > * + * {
+  margin-top: 32px;
+  display: block;
+}
+
 .home-section + .home-section {
   margin-top: 48px;
 }

@@ -159,21 +159,6 @@ export class CollectionDetail {
       title: 'Total Queries',
       metrics: [{ value: '847', delta: '+12%' }],
     },
-    {
-      title: 'Knowledge Coverage',
-      metrics: [{ value: '67%', delta: '+4pp' }],
-      sub: 'of answers cite this collection',
-    },
-    {
-      title: 'Resources with Feedback Interaction',
-      metrics: [{ value: '78%', delta: '+3pp vs last month' }],
-      feedback: { positive: 72, negative: 28 },
-    },
-    {
-      title: 'VPU Usage',
-      metrics: [{ value: '28' }],
-      sub: 'of 69 VPUs accessed this collection',
-    },
   ];
 
   // ----- Top Prompt Categories (tabbed treemap) -----

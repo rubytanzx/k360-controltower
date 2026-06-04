@@ -36,11 +36,9 @@ export class App {
   readonly expanded = signal(false);
 
   readonly nav: NavLink[] = [
-    { label: 'Usage',       svg: 'icons/collections.svg', sectionId: 'dashboard' },
-    { label: 'Prompts',     svg: 'icons/prompts.svg',     sectionId: 'prompts' },
+    { label: 'Usage',       svg: 'icons/prompts.svg',     sectionId: 'dashboard' },
     { label: 'Collections', svg: 'icons/usage.svg',       sectionId: 'collections' },
-    { label: 'Agents',      svg: 'icons/agents.svg',      sectionId: 'agents' },
-    { label: 'Users',       svg: 'icons/users.svg',       sectionId: 'users' },
+    { label: 'Tasks',       svg: 'icons/tasks.svg',       sectionId: 'agents' },
     { label: 'Performance', svg: 'icons/performance.svg', sectionId: 'performance' },
   ];
 
